@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHONE SHOP - Reparación de Móviles en Zaragoza</title>
+    
+    <!-- Tailwind CSS (CDN para mantener todo en un archivo) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb', // Azul tecnológico
+                        secondary: '#1e293b', // Gris oscuro
+                        accent: '#f59e0b', // Naranja/Amarillo para estrellas
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Pequeños ajustes adicionales */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        .legal-content h2 { margin-top: 1.5rem; margin-bottom: 0.5rem; font-weight: bold; font-size: 1.25rem; color: #1e293b; }
+        .legal-content p { margin-bottom: 1rem; color: #475569; line-height: 1.6; }
+        .legal-content ul { list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1rem; color: #475569; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- Navegación Principal -->
+    <nav class="fixed w-full z-50 glass-effect border-b border-slate-200 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="navigate('home')">
+                    <i class="fa-solid fa-mobile-screen-button text-primary text-3xl mr-3"></i>
+                    <span class="font-bold text-2xl tracking-tight text-secondary">PHONE SHOP</span>
+                </div>
+                
+                <!-- Enlaces de Escritorio -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <button onclick="navigate('home')" class="text-slate-600 hover:text-primary font-medium transition">Inicio</button>
+                    <a href="#servicios" onclick="navigate('home')" class="text-slate-600 hover:text-primary font-medium transition">Servicios</a>
+                    <a href="#contacto" onclick="navigate('home')" class="text-slate-600 hover:text-primary font-medium transition">Dónde estamos</a>
+                    <a href="tel:+34697954008" class="bg-primary hover:bg-blue-700 text-white px-5 py-2.5 rounded-full font-medium transition shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-phone"></i> Llamar ahora
+                    </a>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="text-slate-600 hover:text-primary focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <button onclick="navigate('home'); closeMobileMenu();" class="block w-full text-left px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:text-primary hover:bg-slate-50">Inicio</button>
+                <a href="#servicios" onclick="navigate('home'); closeMobileMenu();" class="block w-full text-left px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:text-primary hover:bg-slate-50">Servicios</a>
+                <a href="#contacto" onclick="navigate('home'); closeMobileMenu();" class="block w-full text-left px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:text-primary hover:bg-slate-50">Ubicación</a>
+                <a href="tel:+34697954008" class="block w-full text-center mt-4 px-3 py-3 rounded-md text-base font-medium bg-primary text-white shadow-md">
+                    <i class="fa-solid fa-phone mr-2"></i> 697 95 40 08
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL: Vistas dinámicas -->
+    <main id="main-container" class="pt-20">
+        
+        <!-- VISTA INICIO (HOME) -->
+        <div id="view-home" class="block">
+            
+            <!-- Hero Section -->
+            <section class="relative bg-secondary overflow-hidden">
+                <div class="absolute inset-0 opacity-20">
+                    <img src="https://images.unsplash.com/photo-1597740985671-2a8a3b80502e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Fondo reparación móviles" class="w-full h-full object-cover">
+                </div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-24 md:py-32">
+                    <div class="text-center md:text-left md:w-2/3">
+                        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 text-white px-4 py-2 rounded-full text-sm font-medium mb-6">
+                            <div class="flex text-accent text-sm">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <span>5,0 (38 reseñas en Google)</span>
+                        </div>
+                        <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight mb-6 leading-tight">
+                            Tu móvil de vuelta a la vida <span class="text-primary">hoy mismo</span>.
+                        </h1>
+                        <p class="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl">
+                            Especialistas en reparación de móviles y tablets en el centro de Zaragoza. Servicio rápido, garantizado y al mejor precio.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                            <a href="tel:+34697954008" class="bg-primary hover:bg-blue-600 text-white px-8 py-4 rounded-full font-bold text-lg transition shadow-lg text-center flex justify-center items-center gap-2">
+                                <i class="fa-solid fa-phone"></i> Llámanos: 697 95 40 08
+                            </a>
+                            <a href="#contacto" class="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white px-8 py-4 rounded-full font-bold text-lg transition text-center flex justify-center items-center gap-2">
+                                <i class="fa-solid fa-location-dot"></i> Cómo llegar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Info Bar -->
+            <div class="bg-white shadow-md border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-slate-200">
+                        <div class="flex flex-col items-center p-2">
+                            <i class="fa-regular fa-clock text-3xl text-primary mb-3"></i>
+                            <h3 class="font-bold text-slate-800">Horario Ininterrumpido</h3>
+                            <p class="text-slate-600 text-sm mt-1">Abierto hasta las 21:00h</p>
+                        </div>
+                        <div class="flex flex-col items-center p-2 pt-6 md:pt-2">
+                            <i class="fa-solid fa-location-dot text-3xl text-primary mb-3"></i>
+                            <h3 class="font-bold text-slate-800">En el centro de Zaragoza</h3>
+                            <p class="text-slate-600 text-sm mt-1">P.º Gran Vía, 34, 50005</p>
+                        </div>
+                        <div class="flex flex-col items-center p-2 pt-6 md:pt-2">
+                            <i class="fa-solid fa-shield-halved text-3xl text-primary mb-3"></i>
+                            <h3 class="font-bold text-slate-800">Reparación Garantizada</h3>
+                            <p class="text-slate-600 text-sm mt-1">Componentes de alta calidad</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Servicios Section -->
+            <section id="servicios" class="py-20 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <h2 class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Nuestros Servicios</h2>
+                        <h3 class="text-3xl md:text-4xl font-extrabold text-secondary mb-4">Solucionamos cualquier avería</h3>
+                        <p class="text-slate-600">Trabajamos con todas las marcas principales (Apple, Samsung, Xiaomi, etc.). Diagnóstico rápido y presupuesto sin compromiso.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <!-- Servicio 1 -->
+                        <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-shadow border border-slate-100 group">
+                            <div class="w-14 h-14 bg-blue-50 text-primary rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-mobile-button"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-800 mb-3">Cambio de Pantalla</h4>
+                            <p class="text-slate-600 text-sm">Reparamos cristales rotos y pantallas LCD/OLED dañadas en tiempo récord.</p>
+                        </div>
+                        <!-- Servicio 2 -->
+                        <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-shadow border border-slate-100 group">
+                            <div class="w-14 h-14 bg-blue-50 text-primary rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-battery-full"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-800 mb-3">Baterías</h4>
+                            <p class="text-slate-600 text-sm">Sustitución de baterías degradadas. Vuelve a disfrutar de la autonomía del primer día.</p>
+                        </div>
+                        <!-- Servicio 3 -->
+                        <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-shadow border border-slate-100 group">
+                            <div class="w-14 h-14 bg-blue-50 text-primary rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-droplet"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-800 mb-3">Móviles Mojados</h4>
+                            <p class="text-slate-600 text-sm">Tratamiento de ultrasonidos para eliminar la corrosión por daños por líquidos.</p>
+                        </div>
+                        <!-- Servicio 4 -->
+                        <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-shadow border border-slate-100 group">
+                            <div class="w-14 h-14 bg-blue-50 text-primary rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-800 mb-3">Placa Base & Software</h4>
+                            <p class="text-slate-600 text-sm">Microsoldadura, conectores de carga, recuperación de datos y flasheo de software.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ubicación y Contacto -->
+            <section id="contacto" class="py-20 bg-white border-t border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-secondary rounded-3xl overflow-hidden shadow-2xl flex flex-col lg:flex-row">
+                        
+                        <!-- Info Panel -->
+                        <div class="p-10 lg:w-1/3 text-white flex flex-col justify-center">
+                            <h2 class="text-3xl font-bold mb-8">Ven a vernos</h2>
+                            
+                            <ul class="space-y-6">
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-location-dot text-primary text-xl w-8 pt-1"></i>
+                                    <div>
+                                        <p class="font-bold text-lg">Dirección</p>
+                                        <p class="text-slate-300">P.º Gran Vía, 34<br>50005 Zaragoza</p>
+                                        <a href="https://maps.google.com/?q=P.º+Gran+Vía,+34,+50005+Zaragoza" target="_blank" class="text-primary text-sm hover:underline mt-1 inline-block">Cómo llegar <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i></a>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-clock text-primary text-xl w-8 pt-1"></i>
+                                    <div>
+                                        <p class="font-bold text-lg">Horario</p>
+                                        <p class="text-slate-300">Abierto hoy<br>Cierre: 21:00</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-phone text-primary text-xl w-8 pt-1"></i>
+                                    <div>
+                                        <p class="font-bold text-lg">Contacto</p>
+                                        <p class="text-slate-300">697 95 40 08</p>
+                                        <a href="tel:+34697954008" class="text-primary text-sm hover:underline mt-1 inline-block">Llamar ahora <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i></a>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-map-pin text-primary text-xl w-8 pt-1"></i>
+                                    <div>
+                                        <p class="font-bold text-lg">Plus Code</p>
+                                        <p class="text-slate-300 text-sm bg-slate-800 inline-block px-2 py-1 rounded mt-1 font-mono">J4W6+74 Zaragoza</p>
+                                    </div>
+                                </li>
+                            </ul>
+
+                            <div class="mt-10 pt-8 border-t border-slate-700">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-accent text-xl">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </span>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="font-bold text-xl">5,0</p>
+                                        <p class="text-sm text-slate-400">38 reseñas</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Map -->
+                        <div class="lg:w-2/3 h-96 lg:h-auto bg-slate-300 relative">
+                            <!-- Mapa interactivo de Zaragoza centro (coordenadas aproximadas Gran Via 34) -->
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2981.6599720516766!2d-0.8876179!3d41.6414349!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd5914ecc67eaecf%3A0xc3f124c4e7235a81!2sP.%C2%BA%20de%20la%20Gran%20V%C3%ADa%2C%2034%2C%2050005%20Zaragoza!5e0!3m2!1ses!2ses!4v1700000000000!5m2!1ses!2ses" 
+                                class="absolute inset-0 w-full h-full border-0" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- FIN VISTA INICIO -->
+
+        <!-- VISTA: AVISO LEGAL -->
+        <div id="view-aviso-legal" class="hidden py-16 px-4 bg-white min-h-screen">
+            <div class="max-w-4xl mx-auto legal-content">
+                <button onclick="navigate('home')" class="text-primary hover:text-blue-800 font-medium mb-8 flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Volver a inicio
+                </button>
+                <h1 class="text-3xl font-bold text-secondary border-b pb-4 mb-6">Aviso Legal</h1>
+                
+                <h2>1. DATOS IDENTIFICATIVOS</h2>
+                <p>En cumplimiento con el deber de información recogido en artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSICE), se reflejan a continuación los siguientes datos:</p>
+                <p>La empresa titular del dominio web es <strong>PHONE SHOP</strong> (en adelante "La Empresa"), con domicilio a estos efectos en P.º Gran Vía, 34, 50005 Zaragoza, España. Correo electrónico de contacto: contacto@phoneshop-zaragoza.com. Teléfono: 697 95 40 08.</p>
+
+                <h2>2. USUARIOS</h2>
+                <p>El acceso y/o uso de este portal atribuye la condición de USUARIO, que acepta, desde dicho acceso y/o uso, las Condiciones Generales de Uso aquí reflejadas. Las citadas Condiciones serán de aplicación independientemente de las Condiciones Generales de Contratación que en su caso resulten de obligado cumplimiento.</p>
+
+                <h2>3. USO DEL PORTAL</h2>
+                <p>La web proporciona el acceso a multitud de informaciones, servicios, programas o datos (en adelante, "los contenidos") en Internet pertenecientes a La Empresa o a sus licenciantes a los que el USUARIO pueda tener acceso. El USUARIO asume la responsabilidad del uso del portal.</p>
+
+                <h2>4. PROPIEDAD INTELECTUAL E INDUSTRIAL</h2>
+                <p>La Empresa por sí o como cesionaria, es titular de todos los derechos de propiedad intelectual e industrial de su página web, así como de los elementos contenidos en la misma (a título enunciativo, imágenes, sonido, audio, vídeo, software o textos; marcas o logotipos, combinaciones de colores, estructura y diseño, selección de materiales usados, programas de ordenador necesarios para su funcionamiento, acceso y uso, etc.). Todos los derechos reservados.</p>
+
+                <h2>5. EXCLUSIÓN DE GARANTÍAS Y RESPONSABILIDAD</h2>
+                <p>La Empresa no se hace responsable, en ningún caso, de los daños y perjuicios de cualquier naturaleza que pudieran ocasionar, a título enunciativo: errores u omisiones en los contenidos, falta de disponibilidad del portal o la transmisión de virus o programas maliciosos o lesivos en los contenidos, a pesar de haber adoptado todas las medidas tecnológicas necesarias para evitarlo.</p>
+
+                <h2>6. MODIFICACIONES</h2>
+                <p>La Empresa se reserva el derecho de efectuar sin previo aviso las modificaciones que considere oportunas en su portal, pudiendo cambiar, suprimir o añadir tanto los contenidos y servicios que se presten a través de la misma como la forma en la que éstos aparezcan presentados o localizados en su portal.</p>
+
+                <h2>7. LEGISLACIÓN APLICABLE Y JURISDICCIÓN</h2>
+                <p>La relación entre La Empresa y el USUARIO se regirá por la normativa española vigente y cualquier controversia se someterá a los Juzgados y tribunales de la ciudad de Zaragoza.</p>
+            </div>
+        </div>
+
+        <!-- VISTA: POLÍTICA DE PRIVACIDAD -->
+        <div id="view-privacidad" class="hidden py-16 px-4 bg-white min-h-screen">
+            <div class="max-w-4xl mx-auto legal-content">
+                <button onclick="navigate('home')" class="text-primary hover:text-blue-800 font-medium mb-8 flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Volver a inicio
+                </button>
+                <h1 class="text-3xl font-bold text-secondary border-b pb-4 mb-6">Política de Privacidad</h1>
+
+                <h2>1. INFORMACIÓN AL USUARIO</h2>
+                <p><strong>PHONE SHOP</strong>, como Responsable del Tratamiento, le informa que, según lo dispuesto en el Reglamento (UE) 2016/679, de 27 de abril, (RGPD) y en la L.O. 3/2018, de 5 de diciembre, de protección de datos y garantía de los derechos digitales (LOPDGDD), trataremos sus datos tal y como reflejamos en la presente Política de Privacidad.</p>
+
+                <h2>2. PRINCIPIOS APLICADOS EN EL TRATAMIENTO DE DATOS</h2>
+                <p>En el tratamiento de sus datos personales, el Titular aplicará los siguientes principios que se ajustan a las exigencias del nuevo reglamento europeo de protección de datos:</p>
+                <ul>
+                    <li><strong>Principio de licitud, lealtad y transparencia:</strong> El Titular siempre requerirá el consentimiento para el tratamiento de sus datos personales que puede ser para uno o varios fines específicos sobre los que le informará previamente con absoluta transparencia.</li>
+                    <li><strong>Principio de minimización de datos:</strong> El Titular le solicitará solo los datos estrictamente necesarios para el fin o los fines que los solicita.</li>
+                    <li><strong>Principio de limitación del plazo de conservación:</strong> Los datos se mantendrán durante el tiempo estrictamente necesario para el fin o los fines del tratamiento.</li>
+                </ul>
+
+                <h2>3. FINALIDAD DEL TRATAMIENTO DE LOS DATOS PERSONALES</h2>
+                <p>Mantenemos una relación comercial con el Usuario. Las operaciones previstas para realizar el tratamiento son:</p>
+                <ul>
+                    <li>Tramitar encargos, solicitudes de reparación, presupuestos o cualquier tipo de petición que sea realizada por el usuario a través de cualquiera de las formas de contacto que se ponen a su disposición.</li>
+                    <li>Remisión de comunicaciones comerciales publicitarias por email, fax, SMS, MMS, comunidades sociales o cualquier otro medio electrónico o físico.</li>
+                </ul>
+
+                <h2>4. DERECHOS QUE TE ASISTEN</h2>
+                <p>Cualquier persona tiene derecho a obtener confirmación sobre si en PHONE SHOP estamos tratando datos personales que le conciernan, o no. Las personas interesadas tienen derecho a:</p>
+                <ul>
+                    <li>Solicitar el acceso a los datos personales relativos al interesado.</li>
+                    <li>Solicitar su rectificación o supresión.</li>
+                    <li>Solicitar la limitación de su tratamiento.</li>
+                    <li>Oponerse al tratamiento.</li>
+                    <li>Solicitar la portabilidad de los datos.</li>
+                </ul>
+                <p>Podrá ejercer estos derechos dirigiéndose por escrito a nuestro establecimiento físico en P.º Gran Vía, 34, 50005 Zaragoza o llamando al teléfono 697 95 40 08.</p>
+            </div>
+        </div>
+
+        <!-- VISTA: POLÍTICA DE COOKIES -->
+        <div id="view-cookies" class="hidden py-16 px-4 bg-white min-h-screen">
+            <div class="max-w-4xl mx-auto legal-content">
+                <button onclick="navigate('home')" class="text-primary hover:text-blue-800 font-medium mb-8 flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Volver a inicio
+                </button>
+                <h1 class="text-3xl font-bold text-secondary border-b pb-4 mb-6">Política de Cookies</h1>
+
+                <h2>¿QUÉ SON LAS COOKIES?</h2>
+                <p>Una cookie es un fichero que se descarga en su ordenador al acceder a determinadas páginas web. Las cookies permiten a una página web, entre otras cosas, almacenar y recuperar información sobre los hábitos de navegación de un usuario o de su equipo y, dependiendo de la información que contengan y de la forma en que utilice su equipo, pueden utilizarse para reconocer al usuario.</p>
+
+                <h2>¿QUÉ TIPOS DE COOKIES UTILIZA ESTA PÁGINA WEB?</h2>
+                <ul>
+                    <li><strong>Cookies técnicas:</strong> Son aquellas que permiten al usuario la navegación a través de una página web, plataforma o aplicación y la utilización de las diferentes opciones o servicios que en ella existan (ej. controlar el tráfico, identificar la sesión).</li>
+                    <li><strong>Cookies de análisis:</strong> Son aquellas que bien tratadas por nosotros o por terceros, nos permiten cuantificar el número de usuarios y así realizar la medición y análisis estadístico de la utilización que hacen los usuarios del servicio ofertado.</li>
+                </ul>
+
+                <h2>REVOCACIÓN Y ELIMINACIÓN DE COOKIES</h2>
+                <p>Puedes permitir, bloquear o eliminar las cookies instaladas en tu equipo mediante la configuración de las opciones del navegador instalado en tu ordenador. A continuación, te proporcionamos los enlaces de los principales navegadores:</p>
+                <ul>
+                    <li>Google Chrome: Configuración > Privacidad y seguridad > Cookies y otros datos de sitios.</li>
+                    <li>Mozilla Firefox: Opciones > Privacidad & Seguridad > Cookies y datos del sitio.</li>
+                    <li>Safari: Preferencias > Privacidad.</li>
+                    <li>Microsoft Edge: Configuración > Permisos del sitio > Cookies y datos del sitio.</li>
+                </ul>
+
+                <h2>ACEPTACIÓN DE LA POLÍTICA DE COOKIES</h2>
+                <p>Asumimos que usted acepta el uso de cookies al navegar por el sitio si hace clic en "Aceptar" en nuestro banner informativo. No obstante, muestra información sobre su Política de cookies en la parte inferior o superior de cualquier página del portal con cada inicio de sesión con el objeto de que usted sea consciente.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer General (Siempre visible) -->
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Brand -->
+                <div class="md:col-span-1">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-mobile-screen-button text-primary text-2xl mr-2"></i>
+                        <span class="font-bold text-xl text-white">PHONE SHOP</span>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-4">Tu servicio técnico de confianza en el corazón de Zaragoza. Reparaciones rápidas y garantizadas.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-slate-400 hover:text-white transition"><i class="fa-brands fa-facebook text-xl"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-white transition"><i class="fa-brands fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-white transition"><i class="fa-brands fa-google text-xl"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Enlaces Rápidos</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><button onclick="navigate('home')" class="hover:text-primary transition">Inicio</button></li>
+                        <li><button onclick="navigate('home'); setTimeout(()=>window.location.hash='#servicios', 50);" class="hover:text-primary transition">Servicios</button></li>
+                        <li><button onclick="navigate('home'); setTimeout(()=>window.location.hash='#contacto', 50);" class="hover:text-primary transition">Contacto y Ubicación</button></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><button onclick="navigate('aviso-legal')" class="hover:text-primary transition">Aviso Legal</button></li>
+                        <li><button onclick="navigate('privacidad')" class="hover:text-primary transition">Política de Privacidad</button></li>
+                        <li><button onclick="navigate('cookies')" class="hover:text-primary transition">Política de Cookies</button></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Mini -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Contacto</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-location-dot mt-1 text-primary"></i>
+                            <span>P.º Gran Vía, 34<br>50005 Zaragoza</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-phone text-primary"></i>
+                            <span>697 95 40 08</span>
+                        </li>
+                        <li class="flex items-center gap-2 text-accent">
+                            <i class="fa-solid fa-star"></i>
+                            <span class="font-bold text-white">5,0 de 38 Reseñas</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 mt-10 pt-6 text-sm text-center text-slate-500">
+                <p>&copy; <span id="year"></span> PHONE SHOP Zaragoza. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Banner de Cookies flotante -->
+    <div id="cookie-banner" class="fixed bottom-0 left-0 w-full bg-slate-900/95 backdrop-blur border-t border-slate-700 text-white p-4 z-50 transform transition-transform duration-500 translate-y-0">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <p>Utilizamos cookies propias y de terceros para mejorar nuestros servicios y mostrarle publicidad relacionada con sus preferencias. Si continúa navegando, consideramos que acepta su uso. Puede obtener más información en nuestra <button onclick="navigate('cookies')" class="underline text-primary hover:text-blue-400">Política de Cookies</button>.</p>
+            <div class="flex gap-2 shrink-0">
+                <button onclick="acceptCookies()" class="bg-primary hover:bg-blue-600 text-white px-6 py-2 rounded-md font-medium transition">Aceptar</button>
+                <button onclick="acceptCookies()" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-md transition">Rechazar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botón Flotante WhatsApp / Llamada -->
+    <a href="tel:+34697954008" class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl shadow-2xl z-40 transition-transform hover:scale-110" aria-label="Llamar">
+        <i class="fa-solid fa-phone"></i>
+    </a>
+
+    <!-- Lógica JavaScript Principal -->
+    <script>
+        // Actualizar año automático en el footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Control del Menú Móvil
+        const mobileBtn = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Sistema de navegación "SPA" (Single Page Application)
+        const views = ['view-home', 'view-aviso-legal', 'view-privacidad', 'view-cookies'];
+
+        function navigate(target) {
+            // Ocultar todas las vistas
+            views.forEach(view => {
+                document.getElementById(view).classList.add('hidden');
+                document.getElementById(view).classList.remove('block');
+            });
+
+            // Mostrar la vista objetivo
+            const targetView = document.getElementById('view-' + target);
+            if (targetView) {
+                targetView.classList.remove('hidden');
+                targetView.classList.add('block');
+            }
+
+            // Subir arriba del todo suavemente
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Control del Banner de Cookies
+        function acceptCookies() {
+            const banner = document.getElementById('cookie-banner');
+            banner.classList.add('translate-y-full'); // Animación de bajada
+            setTimeout(() => {
+                banner.style.display = 'none';
+            }, 500);
+            // Aquí iría el localStorage para recordar la elección
+            localStorage.setItem('cookies_accepted', 'true');
+        }
+
+        // Comprobar si ya se aceptaron al cargar
+        window.addEventListener('load', () => {
+            if (localStorage.getItem('cookies_accepted') === 'true') {
+                document.getElementById('cookie-banner').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
